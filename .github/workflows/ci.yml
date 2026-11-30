@@ -25,12 +25,11 @@ jobs:
         with:
           fetch-depth: 0  # full history so setuptools-scm can read tags
 
-      - uses: actions/setup-python@v6
-        with:
-          python-version: ${{ matrix.python-version }}
-
+      # uv supplies the interpreter rather than actions/setup-python, which has
+      # no 3.9 build for the Ubuntu 26.04 image behind ubuntu-latest.
       - uses: astral-sh/setup-uv@v8.0.0
         with:
+          python-version: ${{ matrix.python-version }}
           cache-suffix: ${{ matrix.python-version }}
 
       - run: uv sync --all-extras --dev
